@@ -198,7 +198,6 @@
   .mc-q, .exercise { padding: 8px 14px; margin: 6px 6px 8px 0; }
   .mc-q .stem, .exercise .question { font-size: 0.92em; margin: 0 0 6px 0; line-height: 1.3; }
   .mc { gap: 8px; margin-top: 2px; }
-  .four-up .mc { grid-template-columns: repeat(4, 1fr); }
   .mc button.opt { font-size: 0.82em; padding: 6px 12px; font-weight: 700; }
   .explain { margin-top: 4px; font-size: 0.8em; min-height: 1em; font-weight: 700; }
   .exercise button.reveal-btn { font-size: 0.8em; padding: 6px 14px; }
@@ -230,6 +229,17 @@
   .two-by .mc { gap: 5px; }
   .two-by .mc button.opt { font-size: 0.74em; padding: 2px 12px; }
   .two-by .explain { margin-top: 2px; font-size: 0.74em; }
+  /* Impeccable critique fixes F1-F3 (Mike 2026-11-29: "apply f1-f4 to today and all future decks").
+     F1: answer choices always 2x2, so no choice breaks mid-phrase (4 across wrapped "will | landing").
+     F2: right/wrong shown by a mark and a thick edge on the button itself, not by pale colour alone.
+     F3: table row labels in plain text colour; red means "wrong" only (mark a wrong-forms column td.wrong-col). */
+  .reveal .mc-q .mc { grid-template-columns: 1fr 1fr; }
+  .reveal .mc button.opt.correct, .reveal .mc button.opt.wrong { outline: 3px solid currentColor; outline-offset: -3px; }
+  .reveal .mc button.opt.correct::after { content: " \2713"; }
+  .reveal .mc button.opt.wrong::after { content: " \2717"; }
+  .reveal .mc button.opt.wrong { text-decoration: line-through; }
+  .reveal table.compare td:first-child { color: inherit; }
+  .reveal table.compare td.wrong-col { color: var(--bad, #B3261E); }
 </style>
 </head>
 <body>
@@ -302,9 +312,9 @@
   <h2>After will: the base verb only</h2>
   <table class="compare">
     <tr><th>Wrong</th><th>Right</th></tr>
-    <tr><td>She will reads.</td><td>She <span class="key">will read</span>.</td></tr>
-    <tr><td>She will to read.</td><td>She <span class="key">will read</span>.</td></tr>
-    <tr><td>She will reading.</td><td>She <span class="key">will read</span>.</td></tr>
+    <tr><td class="wrong-col">She will reads.</td><td>She <span class="key">will read</span>.</td></tr>
+    <tr><td class="wrong-col">She will to read.</td><td>She <span class="key">will read</span>.</td></tr>
+    <tr><td class="wrong-col">She will reading.</td><td>She <span class="key">will read</span>.</td></tr>
   </table>
   <div class="check-tip"><strong>Remember:</strong> no -s, no to, no -ing after will.</div>
   <div aria-hidden="true" style="height: 80vh;">&nbsp;</div>
@@ -314,8 +324,8 @@
 <section>
   <p class="kicker">Practice 1 · 1–2</p>
   <h2>Choose the Correct Form</h2>
-  <p>Click a, b, c, or d.</p>
-  <div class="four-up">
+  <p>Choose a, b, c, or d.</p>
+  <div class="two-by">
   <div class="mc-q">
     <p class="stem"><span class="qnum">1.</span> The plane ____ at 9:00 tonight.</p>
     <div class="mc" data-correct="1">
@@ -324,7 +334,7 @@
       <button class="opt">c. will to land</button>
       <button class="opt">d. will landing</button>
     </div>
-    <div class="explain" data-explain="will + base verb: will land."></div>
+    <div class="explain" data-explain="will + base verb."></div>
   </div>
   <div class="mc-q">
     <p class="stem"><span class="qnum">2.</span> Dina ____ her blue dress next Sunday.</p>
@@ -334,7 +344,7 @@
       <button class="opt">c. won&#x27;t to wear</button>
       <button class="opt">d. won&#x27;t wear</button>
     </div>
-    <div class="explain" data-explain="won&#x27;t + base verb: won&#x27;t wear."></div>
+    <div class="explain" data-explain="won&#x27;t + base verb."></div>
   </div>
   </div>
   <div aria-hidden="true" style="height: 80vh;">&nbsp;</div>
@@ -344,8 +354,8 @@
 <section>
   <p class="kicker">Practice 1 · 3–4</p>
   <h2>Choose the Correct Form</h2>
-  <p>Click a, b, c, or d.</p>
-  <div class="four-up">
+  <p>Choose a, b, c, or d.</p>
+  <div class="two-by">
   <div class="mc-q">
     <p class="stem"><span class="qnum">3.</span> ____ your kids play soccer this weekend?</p>
     <div class="mc" data-correct="1">
@@ -374,8 +384,8 @@
 <section>
   <p class="kicker">Practice 1 · 5–6</p>
   <h2>Choose the Correct Form</h2>
-  <p>Click a, b, c, or d.</p>
-  <div class="four-up">
+  <p>Choose a, b, c, or d.</p>
+  <div class="two-by">
   <div class="mc-q">
     <p class="stem"><span class="qnum">5.</span> Our neighbors ____ a big party next Saturday.</p>
     <div class="mc" data-correct="2">
@@ -384,7 +394,7 @@
       <button class="opt">c. will have</button>
       <button class="opt">d. will having</button>
     </div>
-    <div class="explain" data-explain="No -s after will: will have."></div>
+    <div class="explain" data-explain="No -s after will."></div>
   </div>
   <div class="mc-q">
     <p class="stem"><span class="qnum">6.</span> ____ it be hot at the beach tomorrow?</p>
@@ -404,8 +414,8 @@
 <section>
   <p class="kicker">Practice 1 · 7–8</p>
   <h2>Choose the Correct Form</h2>
-  <p>Click a, b, c, or d.</p>
-  <div class="four-up">
+  <p>Choose a, b, c, or d.</p>
+  <div class="two-by">
   <div class="mc-q">
     <p class="stem"><span class="qnum">7.</span> These shoes ____ cheap. They&#x27;re from Italy.</p>
     <div class="mc" data-correct="0">
@@ -424,7 +434,7 @@
       <button class="opt">c. will cook</button>
       <button class="opt">d. will cooks</button>
     </div>
-    <div class="explain" data-explain="will + base verb: will cook."></div>
+    <div class="explain" data-explain="will + base verb."></div>
   </div>
   </div>
   <div aria-hidden="true" style="height: 80vh;">&nbsp;</div>
@@ -506,8 +516,8 @@
 <section>
   <p class="kicker">Practice 4 · 1–2</p>
   <h2>Short Answers</h2>
-  <p>Click a, b, c, or d.</p>
-  <div class="four-up">
+  <p>Choose a, b, c, or d.</p>
+  <div class="two-by">
   <div class="mc-q">
     <p class="stem"><span class="qnum">1.</span> &quot;Will Marco fly to Chicago?&quot; &quot;Yes, he ____.&quot;</p>
     <div class="mc" data-correct="2">
@@ -536,8 +546,8 @@
 <section>
   <p class="kicker">Practice 4 · 3–4</p>
   <h2>Short Answers</h2>
-  <p>Click a, b, c, or d.</p>
-  <div class="four-up">
+  <p>Choose a, b, c, or d.</p>
+  <div class="two-by">
   <div class="mc-q">
     <p class="stem"><span class="qnum">3.</span> &quot;Will you text me later?&quot; &quot;Yes, I ____.&quot;</p>
     <div class="mc" data-correct="0">
@@ -617,7 +627,7 @@
           buttons[correct].classList.add('correct');
           if (explain) {
             const answerText = buttons[correct].textContent;
-            explain.innerHTML = '✗ The answer is <strong>' + answerText + '</strong>. ' + explainText;
+            explain.innerHTML = '✗ Answer: <strong>' + answerText + '</strong> — ' + explainText;
             explain.classList.remove('good'); explain.classList.add('bad');
           }
         }
